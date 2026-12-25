@@ -1,0 +1,14 @@
+{
+  "name": "immersive-epub-studio-store",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "start": "node server.ts",
+    "test": "node --test test/store.test.ts",
+    "keygen": "node scripts/keygen.mjs"
+  }
+}
