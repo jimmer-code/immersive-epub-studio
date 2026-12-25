@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Immersive EPUB Studio — Bilingual EPUB translation you own</title>
+<meta name="description" content="Translate whole EPUB books into side-by-side bilingual editions with your own OpenAI, DeepSeek, Gemini, OpenRouter or local Ollama key. $19 once, yours forever.">
+<meta name="theme-color" content="#f4efe6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d2a33'/%3E%3Cpath d='M8 9h7v14H8zM17 9h7v14h-7z' fill='%23f4efe6'/%3E%3Cpath d='M18.5 12h4M18.5 15h4M18.5 18h3' stroke='%23c4532c' stroke-width='1.4'/%3E%3C/svg%3E">
+<style>
+:root {
+  --paper: #f4efe6;
+  --paper-2: #ebe4d6;
+  --card: #fbf8f2;
+  --ink: #1d2a33;
+  --ink-2: #44525c;
+  --ink-3: #75828b;
+  --rule: #d9d0bf;
+  --accent: #c4532c;
+  --accent-ink: #9c3c1b;
+  --sage: #4f6f5a;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Charter, Georgia, serif;
+  --sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --cjk: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "STSong", serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --radius: 14px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 17px/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+.wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+.eyebrow { font: 600 12px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--accent-ink); }
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; letter-spacing: -.01em; margin: 0; }
+h2 { font-size: clamp(30px, 4vw, 44px); line-height: 1.1; }
+p { margin: 0; }
+code, .mono { font-family: var(--mono); font-size: .88em; }
+
+/* nav */
+.nav { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid transparent; transition: border-color .2s; }
+.nav.scrolled { border-bottom-color: var(--rule); }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.brand { display: flex; align-items: center; gap: 10px; font: 600 17px/1 var(--serif); text-decoration: none; }
+.brand svg { width: 26px; height: 26px; }
+.nav-links { display: flex; align-items: center; gap: 26px; font-size: 15px; }
+.nav-links a { text-decoration: none; color: var(--ink-2); }
+.nav-links a:hover { color: var(--ink); }
+.nav-links a.btn, .nav-links a.btn:hover { color: var(--paper); }
+@media (max-width: 720px) { .nav-links a:not(.btn) { display: none; } }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  border: 0; border-radius: 999px; cursor: pointer; text-decoration: none;
+  font: 600 15px/1 var(--sans); padding: 13px 22px;
+  background: var(--ink); color: var(--paper);
+  transition: transform .15s ease, background .15s ease, box-shadow .15s ease;
+}
+.btn:hover { background: #0f181e; transform: translateY(-1px); box-shadow: 0 6px 18px -8px rgba(29,42,51,.6); }
+.btn:active { transform: translateY(0); }
+.btn:disabled { opacity: .55; cursor: progress; transform: none; }
+.btn.accent { background: var(--accent); color: #fff; }
+.btn.accent:hover { background: var(--accent-ink); }
+.btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.btn.ghost:hover { background: var(--ink); color: var(--paper); }
+.btn.sm { padding: 9px 16px; font-size: 14px; }
+
+/* banner */
+.banner { display: none; background: var(--sage); color: #fff; }
+.banner.show { display: block; }
+.banner .wrap { padding: 28px 0; display: grid; gap: 18px; grid-template-columns: 1.1fr 1fr; align-items: start; }
+.banner h3 { font-size: 26px; margin-bottom: 6px; }
+.banner p { color: rgba(255,255,255,.88); font-size: 15.5px; }
+.banner .x { position: absolute; right: 16px; top: 12px; background: none; border: 0; color: #fff; font-size: 22px; cursor: pointer; opacity: .8; }
+.exchange { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.25); border-radius: var(--radius); padding: 16px; }
+.exchange label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 8px; }
+.row { display: flex; gap: 8px; }
+.row input { flex: 1; min-width: 0; }
+.banner input { background: #fff; color: var(--ink); }
+.token-out { margin-top: 12px; display: none; }
+.token-out.show { display: block; }
+.token-out pre { margin: 6px 0 0; white-space: pre-wrap; word-break: break-all; background: rgba(0,0,0,.25); padding: 10px 12px; border-radius: 10px; font: 12.5px/1.5 var(--mono); max-height: 140px; overflow: auto; }
+@media (max-width: 860px) { .banner .wrap { grid-template-columns: 1fr; } }
+
+input[type=email], input[type=text] {
+  font: 15px/1.2 var(--sans); padding: 12px 14px; border-radius: 10px;
+  border: 1.5px solid var(--rule); background: var(--card); color: var(--ink); outline: none;
+}
+input:focus-visible { border-color: var(--ink); box-shadow: 0 0 0 3px rgba(29,42,51,.12); }
+.btn:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 60%, transparent); outline-offset: 2px; }
+
+/* hero */
+.hero { padding: 72px 0 84px; }
+.hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 64px; align-items: center; }
+.hero h1 { font-size: clamp(40px, 5.6vw, 66px); line-height: 1.02; margin: 18px 0 22px; }
+.hero h1 em { font-style: italic; color: var(--accent); }
+.lede { font-size: 19px; color: var(--ink-2); max-width: 34em; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 32px 0 18px; }
+.fine { font-size: 13.5px; color: var(--ink-3); }
+.providers-line { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font-size: 13px; padding: 6px 12px; border-radius: 999px; background: var(--paper-2); color: var(--ink-2); border: 1px solid var(--rule); }
+@media (max-width: 920px) { .hero .wrap { grid-template-columns: 1fr; gap: 48px; } .hero { padding-top: 40px; } }
+
+/* book spread */
+.spread { position: relative; perspective: 1600px; }
+.page {
+  background: var(--card); border-radius: 6px 14px 14px 6px; padding: 38px 40px 34px;
+  box-shadow: 0 1px 0 var(--rule), 0 30px 60px -30px rgba(29,42,51,.45), 0 8px 20px -12px rgba(29,42,51,.25);
+  position: relative; transform: rotateY(-4deg) rotateX(2deg); transform-origin: left center;
+}
+.page::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 18px; border-radius: 6px 0 0 6px; background: linear-gradient(90deg, rgba(29,42,51,.10), transparent); }
+.page .chap { font: 600 11px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--ink-3); text-align: center; }
+.page h3 { font-size: 24px; text-align: center; margin: 10px 0 2px; }
+.page .h3t { font-family: var(--cjk); text-align: center; color: var(--accent-ink); font-size: 17px; margin-bottom: 22px; }
+.pair { margin-bottom: 16px; }
+.pair .src { font: 16px/1.62 var(--serif); }
+.pair .tgt { font: 15px/1.75 var(--cjk); color: var(--ink-2); border-left: 2px solid var(--accent); padding-left: 12px; margin-top: 6px; opacity: 0; transform: translateY(4px); transition: opacity .6s ease, transform .6s ease; }
+.pair.on .tgt { opacity: 1; transform: none; }
+.eq { text-align: center; font: italic 17px/1 var(--serif); margin: 4px 0 16px; color: var(--ink); }
+.eq sup { font-size: .65em; }
+.fn { font-size: 10px; vertical-align: super; color: var(--accent); font-family: var(--sans); font-weight: 700; }
+.page-foot { display: flex; justify-content: space-between; font: 12px/1 var(--sans); color: var(--ink-3); border-top: 1px solid var(--rule); padding-top: 12px; margin-top: 6px; }
+.tag {
+  position: absolute; font: 600 12px/1 var(--sans); background: var(--ink); color: var(--paper);
+  padding: 8px 11px; border-radius: 999px; box-shadow: 0 8px 20px -10px rgba(0,0,0,.5); white-space: nowrap;
+}
+.tag::before { content: "✓ "; color: #9fd0ad; }
+.tag.t1 { right: -10px; top: -14px; }
+.tag.t2 { left: 28px; bottom: -14px; }
+@media (max-width: 520px) { .page { padding: 28px 22px; transform: none; } .tag { display: none; } }
+@media (prefers-reduced-motion: reduce) { .pair .tgt { transition: none; opacity: 1; transform: none; } .page { transform: none; } }
+
+/* sections */
+section { padding: 92px 0; }
+.section-head { max-width: 680px; margin-bottom: 48px; }
+.section-head p { color: var(--ink-2); margin-top: 14px; font-size: 18px; }
+.alt { background: var(--paper-2); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.dark { background: var(--ink); color: var(--paper); }
+.dark .eyebrow { color: #e9a183; }
+.dark .section-head p { color: #b9c3c9; }
+
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; counter-reset: s; }
+.step { background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); padding: 26px; }
+.step::before { counter-increment: s; content: counter(s, decimal-leading-zero); font: 600 13px/1 var(--mono); color: var(--accent); display: block; margin-bottom: 18px; }
+.step h3 { font-size: 21px; margin-bottom: 8px; }
+.step p { color: var(--ink-2); font-size: 15.5px; }
+.step code { display: block; margin-top: 14px; background: var(--paper-2); padding: 9px 11px; border-radius: 8px; font-size: 13px; overflow-x: auto; white-space: nowrap; }
+@media (max-width: 860px) { .steps { grid-template-columns: 1fr; } }
+
+.keep { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: var(--radius); overflow: hidden; }
+.keep div { background: var(--paper); padding: 26px; }
+.keep .ico { width: 34px; height: 34px; border-radius: 9px; background: var(--card); border: 1px solid var(--rule); display: grid; place-items: center; margin-bottom: 14px; color: var(--accent-ink); font: 600 15px/1 var(--serif); }
+.keep h3 { font-size: 19px; margin-bottom: 6px; }
+.keep p { color: var(--ink-2); font-size: 15px; }
+@media (max-width: 860px) { .keep { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .keep { grid-template-columns: 1fr; } }
+
+/* cost */
+.cost { display: grid; grid-template-columns: 1fr 1.2fr; gap: 56px; align-items: center; }
+.vs { display: grid; gap: 18px; }
+.vs-row { display: grid; grid-template-columns: 150px 1fr auto; gap: 14px; align-items: center; font-size: 15px; }
+.bar { height: 12px; border-radius: 999px; background: rgba(255,255,255,.08); overflow: hidden; }
+.bar i { display: block; height: 100%; border-radius: inherit; background: #e9a183; transform-origin: left; transform: scaleX(0); transition: transform 1s cubic-bezier(.2,.8,.2,1); }
+.vs.in .bar i { transform: scaleX(var(--w)); }
+.bar.sub i { background: #6b7780; }
+.vs-row b { font-family: var(--mono); font-weight: 600; font-size: 14px; }
+.cost-table { width: 100%; border-collapse: collapse; margin-top: 30px; font-size: 14.5px; }
+.cost-table th, .cost-table td { text-align: left; padding: 11px 0; border-bottom: 1px solid rgba(255,255,255,.12); }
+.cost-table th { font: 600 11.5px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: #8d989f; }
+.cost-table td:last-child { text-align: right; font-family: var(--mono); color: #f4d3c4; }
+.cost-table td .m { color: #8d989f; font-family: var(--mono); font-size: 12.5px; }
+.big { font: 600 clamp(56px, 8vw, 96px)/1 var(--serif); color: #fff; letter-spacing: -.03em; }
+.big small { display: block; margin-top: 10px; font-size: .2em; color: #b9c3c9; letter-spacing: 0; font-weight: 400; }
+@media (max-width: 860px) { .cost { grid-template-columns: 1fr; } .vs-row { grid-template-columns: 110px 1fr auto; } }
+
+/* pricing */
+.plans { display: grid; grid-template-columns: 1fr 1.15fr; gap: 22px; align-items: stretch; max-width: 940px; }
+.plan { border-radius: 20px; padding: 32px; border: 1px solid var(--rule); background: var(--card); display: flex; flex-direction: column; }
+.plan.pro { background: var(--ink); color: var(--paper); border-color: var(--ink); position: relative; box-shadow: 0 30px 60px -30px rgba(29,42,51,.6); }
+.plan .pname { font: 600 13px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
+.plan.pro .pname { color: #e9a183; }
+.price { font: 600 56px/1 var(--serif); margin: 16px 0 6px; letter-spacing: -.02em; }
+.price small { font: 400 16px/1 var(--sans); color: var(--ink-3); letter-spacing: 0; }
+.plan.pro .price small { color: #b9c3c9; }
+.plan .sum { color: var(--ink-2); font-size: 15px; min-height: 48px; }
+.plan.pro .sum { color: #c9d2d7; }
+.plan ul { list-style: none; padding: 0; margin: 24px 0 28px; display: grid; gap: 10px; font-size: 15px; flex: 1; align-content: start; }
+.plan li { display: grid; grid-template-columns: 20px 1fr; gap: 8px; }
+.plan li::before { content: ""; width: 16px; height: 16px; margin-top: 4px; border-radius: 50%; background: var(--sage) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat; }
+.plan.pro li::before { background-color: var(--accent); }
+.ribbon { position: absolute; top: -12px; right: 24px; background: var(--accent); color: #fff; font: 700 11.5px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; padding: 7px 12px; border-radius: 999px; }
+.buy { display: grid; gap: 10px; }
+.buy input { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.2); color: var(--paper); }
+.buy input::placeholder { color: #8d989f; }
+.buy input:focus-visible { border-color: #e9a183; box-shadow: 0 0 0 3px rgba(233,161,131,.2); }
+.buy .btn { width: 100%; padding: 16px; font-size: 16px; }
+.buy .note { font-size: 12.5px; color: #8d989f; text-align: center; }
+.msg { font-size: 14px; border-radius: 10px; padding: 10px 12px; display: none; }
+.msg.show { display: block; }
+.msg.err { background: rgba(196,83,44,.15); color: #f5c2ad; border: 1px solid rgba(196,83,44,.4); }
+@media (max-width: 760px) { .plans { grid-template-columns: 1fr; } }
+
+/* faq */
+.faq { max-width: 780px; }
+details { border-bottom: 1px solid var(--rule); padding: 4px 0; }
+summary { cursor: pointer; list-style: none; padding: 18px 36px 18px 0; position: relative; font: 600 19px/1.35 var(--serif); }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; position: absolute; right: 4px; top: 14px; font: 400 26px/1 var(--sans); color: var(--ink-3); transition: transform .2s; }
+details[open] summary::after { transform: rotate(45deg); }
+details p { color: var(--ink-2); padding: 0 0 20px; font-size: 16px; }
+
+footer { padding: 44px 0 56px; border-top: 1px solid var(--rule); font-size: 14px; color: var(--ink-3); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; }
+
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); opacity: 0; background: var(--ink); color: var(--paper); padding: 10px 16px; border-radius: 999px; font-size: 14px; transition: all .25s; pointer-events: none; z-index: 50; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Immersive EPUB Studio home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1d2a33"/><path d="M8 9h7v14H8zM17 9h7v14h-7z" fill="#f4efe6"/><path d="M18.5 12h4M18.5 15h4M18.5 18h3" stroke="#c4532c" stroke-width="1.4"/></svg>
+      Immersive EPUB Studio
+    </a>
+    <nav class="nav-links">
+      <a href="#how">How it works</a>
+      <a href="#cost">Cost</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn sm" href="#pricing">Get Pro — $19</a>
+    </nav>
+  </div>
+</header>
+
+<div class="banner" id="successBanner" role="status" aria-live="polite">
+  <div class="wrap" style="position:relative">
+    <div>
+      <h3>Thank you — your license is on its way.</h3>
+      <p>Check your inbox for an email from Immersive EPUB Studio. It contains a short <strong>activation code</strong> and an offline <strong>license token</strong>. Paste either one into the Studio's license panel, or run <code>iep-studio activate &lt;code&gt;</code>. It can take a minute to arrive; check spam if it doesn't.</p>
+    </div>
+    <form class="exchange" id="exchangeForm" autocomplete="off">
+      <label for="codeInput">Already have your code? Exchange it for an offline token</label>
+      <div class="row">
+        <input type="text" id="codeInput" placeholder="Activation code from your email" spellcheck="false" required>
+        <button class="btn sm" type="submit" id="exchangeBtn">Get token</button>
+      </div>
+      <div class="msg err" id="exchangeErr"></div>
+      <div class="token-out" id="tokenOut">
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px">
+          <span id="tokenMeta">Your license token</span>
+          <button class="btn sm ghost" type="button" id="copyToken" style="color:#fff;box-shadow:inset 0 0 0 1.5px #fff">Copy</button>
+        </div>
+        <pre id="tokenText"></pre>
+      </div>
+    </form>
+    <button class="x" type="button" id="closeBanner" aria-label="Dismiss">×</button>
+  </div>
+</div>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Bilingual EPUB translator · BYOK</span>
+        <h1>Read any book in <em>two languages</em>, line by line.</h1>
+        <p class="lede">Immersive EPUB Studio turns an EPUB 2 or 3 into a clean bilingual edition: the original paragraph, then its translation directly beneath. It runs on your computer with your own AI key, so a 300-page book costs about <strong>$0.15</strong> in API credit, not another $15/month subscription.</p>
+        <div class="hero-cta">
+          <a class="btn accent" href="#pricing">Get Pro Lifetime — $19</a>
+          <a class="btn ghost" href="#how">See how it works</a>
+        </div>
+        <p class="fine">One payment. No account, no subscription. Free trial translates the first 2 chapters of any book.</p>
+        <div class="providers-line" aria-label="Supported providers">
+          <span class="chip">OpenAI</span><span class="chip">DeepSeek</span><span class="chip">Google Gemini</span><span class="chip">OpenRouter</span><span class="chip">Ollama (offline)</span><span class="chip">Any OpenAI-compatible API</span>
+        </div>
+      </div>
+
+      <div class="spread" aria-hidden="true">
+        <div class="page" id="demoPage">
+          <div class="chap">Chapter III</div>
+          <h3>On Reading Slowly</h3>
+          <div class="h3t">论慢读</div>
+          <div class="pair">
+            <div class="src">A book read twice is a different book the second time; it is the reader who has changed.<span class="fn">1</span></div>
+            <div class="tgt">一本书读第二遍时，已是另一本书；变了的是读者。</div>
+          </div>
+          <div class="eq">E = mc<sup>2</sup></div>
+          <div class="pair">
+            <div class="src">Equations, code and footnotes pass through untouched, exactly where the author put them.</div>
+            <div class="tgt">公式、代码与脚注原样保留，位置与作者所写完全一致。</div>
+          </div>
+          <div class="pair">
+            <div class="src">Only the prose is translated. Everything else stays the book you bought.</div>
+            <div class="tgt">只翻译正文。其余一切，仍是你买下的那本书。</div>
+          </div>
+          <div class="page-foot"><span>Immersive EPUB Studio</span><span>47</span></div>
+        </div>
+        <span class="tag t1">Math preserved</span>
+        <span class="tag t2">Footnote links intact</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="alt" id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">How it works</span>
+        <h2>Three steps, all on your own machine.</h2>
+        <p>The Studio is a small local app. Your book and your API key never touch our servers. We only sell you the license.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>Open the local Studio</h3>
+          <p>Start it from your terminal and it opens in your browser at a local address.</p>
+          <code>iep-studio serve</code>
+        </div>
+        <div class="step">
+          <h3>Pick a provider, paste your key</h3>
+          <p>Choose OpenAI, DeepSeek, Gemini, OpenRouter, a local Ollama model, or any OpenAI-compatible endpoint. Your key is held in memory for that job and never written to disk.</p>
+        </div>
+        <div class="step">
+          <h3>Drop in an EPUB, get two back</h3>
+          <p>Choose bilingual (original + translation) or translation only. Progress is checkpointed, so an interrupted book resumes without paying twice.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="keep">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">What stays intact</span>
+        <h2>It translates the words and leaves the rest of the book alone.</h2>
+        <p>Inline formatting is swapped for numbered placeholders before translation and checked on the way back. A reply that drops or mangles one is rejected and retried, not quietly saved.</p>
+      </div>
+      <div class="keep">
+        <div><span class="ico">∑</span><h3>Equations</h3><p>MathML and LaTeX are never sent for translation and come back byte-for-byte.</p></div>
+        <div><span class="ico">{ }</span><h3>Code blocks</h3><p><code>&lt;pre&gt;</code> and <code>&lt;code&gt;</code> stay in the original language, as code should.</p></div>
+        <div><span class="ico">¹</span><h3>Footnotes &amp; links</h3><p>Note references, anchors and cross-links keep working in the translated edition.</p></div>
+        <div><span class="ico">▦</span><h3>Images &amp; CSS</h3><p>Covers, figures and stylesheets are carried over untouched.</p></div>
+        <div><span class="ico">≡</span><h3>Table of contents</h3><p>EPUB 3 <code>nav.xhtml</code> and EPUB 2 NCX are translated and stay navigable.</p></div>
+        <div><span class="ico">文</span><h3>12 target languages</h3><p>Chinese (Simplified/Traditional), Japanese, Korean, Spanish, Portuguese, German, French, Italian, Russian, Arabic, English.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark" id="cost">
+    <div class="wrap cost">
+      <div>
+        <span class="eyebrow">What a book really costs</span>
+        <h2 style="margin:12px 0 20px">Pay for the tokens, not the middleman.</h2>
+        <div class="big">~$0.15 <small>per 300-page book with DeepSeek</small></div>
+        <p style="color:#b9c3c9;margin-top:22px;max-width:30em">Subscription translators charge a monthly fee for the same models you can call directly. With your own key you pay the provider's list price, or nothing at all with a local Ollama model.</p>
+      </div>
+      <div>
+        <div class="vs" id="vs">
+          <div class="vs-row"><span>Subscription app, 1 year</span><div class="bar sub"><i style="--w:1"></i></div><b>$180</b></div>
+          <div class="vs-row"><span>Studio Pro + 12 books</span><div class="bar"><i style="--w:.116"></i></div><b>~$20.80</b></div>
+          <div class="vs-row"><span>Studio Pro + Ollama</span><div class="bar"><i style="--w:.106"></i></div><b>$19</b></div>
+        </div>
+        <table class="cost-table" aria-label="Estimated API cost per 300-page book">
+          <thead><tr><th>Provider</th><th>Model</th><th style="text-align:right">300-page book</th></tr></thead>
+          <tbody id="costRows">
+            <tr><td>DeepSeek</td><td class="m">deepseek-chat</td><td>~$0.15</td></tr>
+            <tr><td>Google Gemini</td><td class="m">gemini-2.5-flash</td><td>~$0.15–$0.30</td></tr>
+            <tr><td>OpenAI</td><td class="m">gpt-4.1-mini</td><td>~$0.45–$0.80</td></tr>
+            <tr><td>Ollama (Local)</td><td class="m">qwen2.5:7b</td><td>$0.00</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:12.5px;color:#8d989f;margin-top:10px">Estimates at providers' list prices; your bill depends on the book and model.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Pricing</span>
+        <h2>Try it on your own book, then buy it once.</h2>
+        <p>The trial and Pro run the same app. Pro removes the length limit and adds the tools for long books and whole libraries.</p>
+      </div>
+      <div class="plans" id="plans">
+        <div class="plan" id="planFree">
+          <span class="pname">Free Trial</span>
+          <div class="price">$0</div>
+          <p class="sum">Try Immersive EPUB Studio on your own EPUB before paying.</p>
+          <ul>
+            <li>Bilingual and target-only EPUB 2/3 export</li>
+            <li>Preserves images, MathML/LaTeX, code blocks, footnotes, CSS, and TOC</li>
+            <li>Bring your own API key (OpenAI, DeepSeek, OpenRouter, Gemini, Ollama)</li>
+            <li>Up to 2 chapters / 15,000 source characters per book</li>
+          </ul>
+          <a class="btn ghost" href="#how">Start with <code style="margin-left:4px">iep-studio serve</code></a>
+        </div>
+        <div class="plan pro" id="planPro">
+          <span class="ribbon">Lifetime</span>
+          <span class="pname">Pro Lifetime</span>
+          <div class="price">$19 <small>one time</small></div>
+          <p class="sum">Pay $19 once, own forever. Offline Ed25519 license with zero subscriptions.</p>
+          <ul>
+            <li>Unlimited full-book chapters and source length</li>
+            <li>Automatic glossary extraction for consistent names &amp; terms</li>
+            <li>Parallel translation up to 8 concurrent chapters (--workers 8)</li>
+            <li>Batch folder translation across entire libraries</li>
+            <li>SQLite checkpoint resume so interrupted books never waste API credits</li>
+            <li>Offline-verifiable Ed25519 license token (iep_pro_...)</li>
+          </ul>
+          <form class="buy" id="buyForm" novalidate>
+            <label class="sr" for="email">Email for your license key</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com (where we send your key)" autocomplete="email">
+            <button class="btn accent" type="submit" id="buyBtn">Buy Pro Lifetime — $19</button>
+            <div class="msg err" id="buyErr" role="alert"></div>
+            <p class="note">Secure checkout by Creem. Your license key is emailed right after payment.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="faq">
+    <div class="wrap faq">
+      <div class="section-head" style="margin-bottom:24px">
+        <span class="eyebrow">Questions</span>
+        <h2>Before you buy</h2>
+      </div>
+      <details open><summary>Do you see my books or my API key?</summary><p>No. The Studio runs on your machine and talks directly to the provider you choose. Your API key is kept in memory only for the running job; it's never written to disk, the checkpoint database, or logs. This site only handles the purchase.</p></details>
+      <details><summary>What does "BYOK" mean for my costs?</summary><p>Bring Your Own Key: translations are billed by your AI provider at their normal rates, usually cents per book. With a local Ollama model the cost is zero. Immersive EPUB Studio itself is a one-time $19.</p></details>
+      <details><summary>What does the free trial include?</summary><p>Everything except length: the first 2 chapters (up to 15,000 source characters) of any book, in bilingual or translation-only mode, so you can judge the quality on your own reading before paying.</p></details>
+      <details><summary>How does the license work offline?</summary><p>After payment you receive an activation code and a signed Ed25519 token (<code>iep_pro_…</code>). The Studio verifies the token's signature locally, with no phone-home and no license server to go down.</p></details>
+      <details><summary>Which books work?</summary><p>DRM-free EPUB 2 and EPUB 3 files. Fiction, non-fiction, and technical books with code and equations all work; DRM-protected files can't be opened.</p></details>
+      <details><summary>What if a translation is interrupted?</summary><p>Every finished batch is saved to a local checkpoint. Run it again and it continues where it stopped, without paying for the same paragraphs twice.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Immersive EPUB Studio · One-time purchase, lifetime license</span>
+    <span><a href="#pricing">Pricing</a> · <a href="#faq">FAQ</a> · <a id="healthLink" href="api/healthz">Status</a></span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  "use strict";
+
+  // Resolve the mount directory so API calls work at /, /store/epub and /store/epub/.
+  const basePath = (() => {
+    let p = location.pathname || "/";
+    if (!p.endsWith("/")) {
+      const last = p.slice(p.lastIndexOf("/") + 1);
+      p = last.includes(".") ? p.slice(0, p.lastIndexOf("/") + 1) : p + "/";
+    }
+    return p;
+  })();
+  const api = (route) => basePath + "api/" + route;
+  document.getElementById("healthLink").href = api("healthz");
+
+  const $ = (id) => document.getElementById(id);
+  const toast = (text) => {
+    const t = $("toast");
+    t.textContent = text;
+    t.classList.add("show");
+    clearTimeout(toast.timer);
+    toast.timer = setTimeout(() => t.classList.remove("show"), 2200);
+  };
+
+  async function postJson(url, body) {
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    let data = {};
+    try { data = await res.json(); } catch { /* non-JSON error page */ }
+    if (!res.ok) throw new Error(data.error || `Request failed (${res.status}).`);
+    return data;
+  }
+
+  // Sticky nav hairline
+  const nav = $("nav");
+  addEventListener("scroll", () => nav.classList.toggle("scrolled", scrollY > 8), { passive: true });
+
+  // Hero: reveal translations one after another
+  const pairs = document.querySelectorAll(".pair");
+  pairs.forEach((el, i) => setTimeout(() => el.classList.add("on"), 500 + i * 650));
+
+  // Cost bars animate when visible
+  const vs = $("vs");
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) { vs.classList.add("in"); io.disconnect(); }
+    }, { threshold: 0.4 });
+    io.observe(vs);
+  } else {
+    vs.classList.add("in");
+  }
+
+  // Live plans + cost examples (static copy stays if the API is unreachable)
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  function fillPlan(card, plan) {
+    if (!card || !plan) return;
+    card.querySelector(".sum").textContent = plan.summary;
+    card.querySelector("ul").innerHTML = plan.features.map((f) => `<li>${esc(f)}</li>`).join("");
+    const price = card.querySelector(".price");
+    price.firstChild.nodeValue = `$${plan.price_usd}` + (plan.billing === "one_time" ? " " : "");
+  }
+  fetch(api("plans"))
+    .then((r) => (r.ok ? r.json() : null))
+    .then((data) => {
+      if (!data) return;
+      const byId = Object.fromEntries((data.plans || []).map((p) => [p.id, p]));
+      fillPlan($("planFree"), byId.free_trial);
+      fillPlan($("planPro"), byId.pro_lifetime);
+      if (Array.isArray(data.byok_cost_examples) && data.byok_cost_examples.length) {
+        $("costRows").innerHTML = data.byok_cost_examples
+          .map((c) => `<tr><td>${esc(c.provider)}</td><td class="m">${esc(c.model)}</td><td>${esc(c.book_300p_estimate_usd)}</td></tr>`)
+          .join("");
+      }
+    })
+    .catch(() => {});
+
+  // Checkout
+  $("buyForm").addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const btn = $("buyBtn");
+    const err = $("buyErr");
+    const emailEl = $("email");
+    const email = emailEl.value.trim();
+    err.classList.remove("show");
+    if (email && !emailEl.checkValidity()) {
+      err.textContent = "That email address doesn't look right.";
+      err.classList.add("show");
+      emailEl.focus();
+      return;
+    }
+    const body = {};
+    if (email) body.email = email;
+    if (location.protocol === "https:") {
+      body.success_url = location.origin + basePath + "?checkout=success";
+    }
+    btn.disabled = true;
+    const label = btn.textContent;
+    btn.textContent = "Opening secure checkout…";
+    try {
+      const data = await postJson(api("checkout"), body);
+      location.href = data.checkout_url;
+    } catch (e) {
+      err.textContent = e.message;
+      err.classList.add("show");
+      btn.disabled = false;
+      btn.textContent = label;
+    }
+  });
+
+  // Post-purchase banner + code exchange
+  const params = new URLSearchParams(location.search);
+  if (params.get("checkout") === "success") {
+    $("successBanner").classList.add("show");
+    const prefill = params.get("code");
+    if (prefill) $("codeInput").value = prefill;
+  }
+  $("closeBanner").addEventListener("click", () => {
+    $("successBanner").classList.remove("show");
+    params.delete("checkout");
+    const qs = params.toString();
+    history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
+  });
+  $("exchangeForm").addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const code = $("codeInput").value.trim();
+    const err = $("exchangeErr");
+    const btn = $("exchangeBtn");
+    err.classList.remove("show");
+    $("tokenOut").classList.remove("show");
+    if (!code) return;
+    btn.disabled = true;
+    try {
+      const data = await postJson(api("license/exchange"), { code });
+      $("tokenText").textContent = data.token;
+      $("tokenMeta").textContent = `License ${data.license_id}${data.email ? " · " + data.email : ""}`;
+      $("tokenOut").classList.add("show");
+    } catch (e) {
+      err.textContent = e.message;
+      err.classList.add("show");
+    } finally {
+      btn.disabled = false;
+    }
+  });
+  $("copyToken").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText($("tokenText").textContent);
+      toast("Token copied. Paste it into the Studio's license panel.");
+    } catch {
+      toast("Select the token and copy it manually.");
+    }
+  });
+})();
+</script>
+</body>
+</html>
