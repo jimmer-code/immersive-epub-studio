@@ -345,7 +345,7 @@ export function createStoreServer(overrides: Partial<StoreConfig> = {}): {
         const successUrl =
           typeof body.success_url === "string" && body.success_url.startsWith("https://")
             ? body.success_url
-            : `${config.publicUrl}/success`;
+            : `${config.publicUrl}/?checkout=success`;
         const requestId = `iep_${crypto.randomBytes(8).toString("hex")}`;
 
         const checkoutPayload: Record<string, unknown> = {

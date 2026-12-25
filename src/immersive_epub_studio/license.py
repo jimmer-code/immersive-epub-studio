@@ -23,9 +23,8 @@ FREE_MAX_WORKERS = 1
 PRO_MAX_WORKERS = 8
 
 DEFAULT_STORE_URL = "https://br.acity.me/store/epub"
-# Release builds may embed the operator's Ed25519 public key (raw 32-byte base64url).
-# Never commit private keys to source control.
-DEFAULT_PUBLIC_KEY_B64 = ""
+# Production Ed25519 public key (raw 32-byte base64url). Never commit private keys.
+DEFAULT_PUBLIC_KEY_B64 = "QoOhosgXdpdwjNXpxqmIYv25AVzEWe3OYIFwyth73GY"
 
 
 @dataclass(frozen=True, slots=True)
@@ -246,7 +245,7 @@ def exchange_activation_code(
     target = endpoint or f"{store_url()}/api/license/exchange"
     try:
         response = httpx.post(target, json={"code": cleaned}, timeout=timeout)
-    except httpx.HTTPError as exc:
+    except (httpx.HTTPError, ImportError, RuntimeError) as exc:
         raise LicenseError(f"Could not reach license server at {target}: {exc}") from exc
 
     if response.status_code != 200:
