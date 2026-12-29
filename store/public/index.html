@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="zh-CN" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Immersive EPUB Studio — Bilingual EPUB translation you own</title>
-<meta name="description" content="Translate whole EPUB 2/3 books into side-by-side bilingual editions with your own OpenAI, DeepSeek, Gemini, OpenRouter or local Ollama key. $19 once, yours forever.">
+<title>Immersive EPUB Studio — 本地双语 EPUB 电子书翻译工具</title>
+<meta name="description" content="把 EPUB 2/3 外文电子书直接译成干净的双语对照版。自带 OpenAI、DeepSeek、Gemini、OpenRouter 或本地 Ollama 密钥，300 页书仅需约 $0.15，$19 一次性买断。">
 <meta name="theme-color" content="#f2f3ee">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2312181c'/%3E%3Cpath d='M7.5 9.5h7.5v13H7.5z' fill='%23f2f3ee'/%3E%3Cpath d='M17 9.5h7.5v13H17z' fill='%232341d6'/%3E%3Cpath d='M19.7 13h2.3M19.7 16h2.3M19.7 19h1.4' stroke='%23d9f26b' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -1060,18 +1060,18 @@ html[data-theme="dark"] .foot-base { border-top-color: rgba(255, 255, 255, .12);
 
 <header class="nav" id="nav">
   <div class="wrap nav-in">
-    <a class="brand" href="#top" aria-label="Immersive EPUB Studio home">
+    <a class="brand" href="#top" aria-label="Immersive EPUB Studio 首页">
       <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><use href="#i-logo"/></svg>
       <span><span class="brand-pre">Immersive </span>EPUB Studio</span>
     </a>
-    <nav class="nav-links" aria-label="Primary">
-      <a class="nav-link" href="#how">How it works</a>
-      <a class="nav-link" href="#inside">Inside the book</a>
-      <a class="nav-link" href="#cost">Cost</a>
-      <a class="nav-link" href="#pricing">Pricing</a>
-      <a class="nav-link" href="#faq">FAQ</a>
-      <a class="btn sm" href="#pricing">Get Pro — $19</a>
-      <button class="theme-toggle" type="button" id="themeToggle" aria-label="Switch to dark theme" title="Light theme active — switch to dark">
+    <nav class="nav-links" aria-label="主导航">
+      <a class="nav-link" href="#how">使用步骤</a>
+      <a class="nav-link" href="#inside">排版效果</a>
+      <a class="nav-link" href="#cost">费用对比</a>
+      <a class="nav-link" href="#pricing">价格方案</a>
+      <a class="nav-link" href="#faq">常见问题</a>
+      <a class="btn sm" href="#pricing">购买 Pro · $19</a>
+      <button class="theme-toggle" type="button" id="themeToggle" aria-label="切换到黑夜模式" title="当前为白天模式，点击切换黑夜">
         <svg class="ic theme-ic theme-ic-moon" aria-hidden="true"><use href="#i-moon"/></svg>
         <svg class="ic theme-ic theme-ic-sun" aria-hidden="true"><use href="#i-sun"/></svg>
       </button>
@@ -1082,22 +1082,22 @@ html[data-theme="dark"] .foot-base { border-top-color: rgba(255, 255, 255, .12);
 <div class="banner" id="successBanner" role="status" aria-live="polite">
   <div class="wrap banner-in">
     <div>
-      <h2>Thank you — your license is on its way.</h2>
-      <p>Check your inbox for an email from Immersive EPUB Studio. It contains a short <strong>activation code</strong> and an offline <strong>license token</strong>. Paste either one into the Studio's license panel, or run <code>iep-studio activate &lt;code&gt;</code>. It can take a minute to arrive; check spam if it doesn't.</p>
+      <h2>感谢购买 — 授权邮件已发出</h2>
+      <p>请查收来自 Immersive EPUB Studio 的邮件，内含短<strong>激活码</strong>与离线<strong>授权令牌（token）</strong>。任选其一粘贴到 Studio 授权面板，或运行 <code>iep-studio activate &lt;激活码&gt;</code> 即可激活。邮件通常 1 分钟内送达，如未收到请检查垃圾箱。</p>
     </div>
     <form class="exchange" id="exchangeForm" autocomplete="off">
-      <label for="codeInput">Already have your code? Exchange it for an offline token</label>
+      <label for="codeInput">已收到激活码？直接兑换离线授权令牌</label>
       <div class="exchange-row">
-        <input type="text" id="codeInput" placeholder="Activation code from your email" spellcheck="false" autocapitalize="characters" autocomplete="off" required>
-        <button class="btn light" type="submit" id="exchangeBtn">Get token</button>
+        <input type="text" id="codeInput" placeholder="输入邮件中的激活码（IEP-XXXX-...）" spellcheck="false" autocapitalize="characters" autocomplete="off" required>
+        <button class="btn light" type="submit" id="exchangeBtn">获取令牌</button>
       </div>
       <div class="msg err" id="exchangeErr" role="alert"></div>
       <div class="token-out" id="tokenOut">
-        <div class="token-head"><span id="tokenMeta">Your license token</span><button class="btn sm light" type="button" id="copyToken"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button></div>
+        <div class="token-head"><span id="tokenMeta">你的离线授权令牌</span><button class="btn sm light" type="button" id="copyToken"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>复制</button></div>
         <pre id="tokenText"></pre>
       </div>
     </form>
-    <button class="x" type="button" id="closeBanner" aria-label="Dismiss confirmation"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+    <button class="x" type="button" id="closeBanner" aria-label="关闭提示"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
   </div>
 </div>
 
@@ -1105,36 +1105,36 @@ html[data-theme="dark"] .foot-base { border-top-color: rgba(255, 255, 255, .12);
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <span class="pill"><span class="dot" aria-hidden="true"></span>Local desktop Studio + CLI · BYOK</span>
-        <h1 id="hero-title">One book.<br><span class="hl">Two languages.</span><br>Same page.</h1>
-        <p class="lede">Immersive EPUB Studio turns an EPUB 2 or 3 into a clean bilingual edition — the original paragraph, then its translation right beneath. It runs on your computer with your own AI key, so a 300-page book costs about <strong>$0.15</strong> with DeepSeek, not another $15/month subscription.</p>
+        <span class="pill"><span class="dot" aria-hidden="true"></span>本地桌面 Studio + CLI · 自带密钥 BYOK</span>
+        <h1 id="hero-title">一本书，<br><span class="hl">双语对照，</span><br>原版精排。</h1>
+        <p class="lede">Immersive EPUB Studio 把任意 EPUB 2/3 外文书直接译成干净的双语版本——原文段落紧跟中文译文。全程在你自己的电脑上调用你自己的 AI 密钥，译完一本 300 页原版书仅需约 <strong>$0.15</strong>（DeepSeek），告别每月 $15 的订阅软件。</p>
         <div class="hero-cta">
-          <a class="btn" href="#pricing">Get Pro Lifetime — $19 <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <a class="btn ghost" href="#how">See how it works</a>
+          <a class="btn" href="#pricing">一次性买断 Pro · $19 <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn ghost" href="#how">查看使用步骤</a>
         </div>
-        <p class="fine">Free trial translates up to 2 chapters of any book. One payment, no account, no subscription.</p>
-        <div class="providers" aria-label="Supported providers">
-          <span class="plabel">Works with</span>
-          <span class="chip">OpenAI</span><span class="chip">DeepSeek</span><span class="chip">Google Gemini</span><span class="chip">OpenRouter</span><span class="chip">Ollama (local)</span><span class="chip">Custom endpoint</span>
+        <p class="fine">免费试用版可翻译任意电子书前 2 章；无需绑卡、无需注册账号、无任何订阅续费。</p>
+        <div class="providers" aria-label="支持的模型服务">
+          <span class="plabel">支持接口</span>
+          <span class="chip">OpenAI</span><span class="chip">DeepSeek</span><span class="chip">Google Gemini</span><span class="chip">OpenRouter</span><span class="chip">Ollama 本地模型</span><span class="chip">自定义端点</span>
         </div>
       </div>
 
       <figure class="hero-fig">
         <div class="studio-wrap">
-          <div class="studio" role="img" aria-label="Illustrative preview of the Immersive EPUB Studio: a bilingual EPUB page with English paragraphs, Chinese translations underneath, and an equation preserved untouched.">
+          <div class="studio" role="img" aria-label="Immersive EPUB Studio 双语导出预览：英文原文段落下方紧跟简体中文译文，数学公式与脚注原样保留。">
             <div class="studio-chrome">
               <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
               <span class="studio-title">Immersive EPUB Studio</span>
-              <span class="studio-badge"><i aria-hidden="true"></i>LOCAL<span class="badge-host"> · 127.0.0.1</span></span>
+              <span class="studio-badge"><i aria-hidden="true"></i>本地运行<span class="badge-host"> · 127.0.0.1</span></span>
             </div>
             <div class="studio-bar">
               <span class="bar-chip file"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg>the-art-of-reading.epub</span>
               <span class="bar-chip opt">DeepSeek</span>
               <span class="bar-chip">EN → 简体中文</span>
-              <span class="bar-chip accent">Bilingual</span>
+              <span class="bar-chip accent">双语对照</span>
             </div>
             <div class="studio-page">
-              <div class="chap-line"><span>Chapter III</span><span class="lang-tag">EN · ZH</span></div>
+              <div class="chap-line"><span>Chapter III · 第三章</span><span class="lang-tag">EN · ZH</span></div>
               <div class="book-h">On Reading Slowly</div>
               <div class="book-h-zh">论慢读 <span class="mini-tag">译文</span></div>
               <div class="pair">
@@ -1143,32 +1143,32 @@ html[data-theme="dark"] .foot-base { border-top-color: rgba(255, 255, 255, .12);
               </div>
               <div class="keep-eq">
                 <span class="eq">E = mc<sup>2</sup></span>
-                <span class="keep-tag">MathML · untouched</span>
+                <span class="keep-tag">MathML · 原样保留</span>
               </div>
               <div class="pair">
                 <p class="src" lang="en">Equations, code and footnotes pass through untouched, exactly where the author put them.</p>
                 <p class="tgt" lang="zh-CN">公式、代码与脚注原样保留，位置与作者所写完全一致。</p>
               </div>
-              <div class="page-foot"><span class="fn"><b>1</b> Footnote 4 · linked to notes.xhtml</span><span>p. 47</span></div>
+              <div class="page-foot"><span class="fn"><b>1</b> 脚注 4 · 保留跳转至 notes.xhtml</span><span>第 47 页</span></div>
             </div>
           </div>
           <div class="verify" aria-hidden="true">
             <span class="ok"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span>
-            <span><strong>Inline tokens verified</strong><span>⟦1⟧ ⟦2⟧ ⟦3⟧ · nothing dropped</span></span>
+            <span><strong>行内标记校验通过</strong><span>⟦1⟧ ⟦2⟧ ⟦3⟧ · 零丢失</span></span>
           </div>
         </div>
-        <figcaption class="figcap">Illustrative preview of the bilingual export — original <span lang="en">EN</span> paragraph, translation in <span lang="zh-CN">简体中文</span> beneath, structure untouched.</figcaption>
+        <figcaption class="figcap">双语导出效果示意：上方为英文原文，下方为简体中文译文，公式、代码与脚注结构原封不动。</figcaption>
       </figure>
     </div>
   </section>
 
-  <section class="spec" aria-label="Product specifications">
+  <section class="spec" aria-label="核心规格">
     <div class="wrap">
       <div class="spec-grid">
-        <div class="spec-item"><b>EPUB 2 / 3</b><span>Native input and export</span></div>
-        <div class="spec-item"><b>12</b><span>Target languages, source auto-detected</span></div>
-        <div class="spec-item"><b>6 presets</b><span>Plus any OpenAI-compatible endpoint</span></div>
-        <div class="spec-item"><b>Ed25519</b><span>Offline-verifiable lifetime license</span></div>
+        <div class="spec-item"><b>EPUB 2 / 3</b><span>原生解析与规范导出</span></div>
+        <div class="spec-item"><b>12 种语言</b><span>自动识别源语言，支持简/繁中文</span></div>
+        <div class="spec-item"><b>6 套预设</b><span>另支持任意 OpenAI 兼容接口</span></div>
+        <div class="spec-item"><b>Ed25519</b><span>离线可验签终身授权</span></div>
       </div>
     </div>
   </section>
@@ -1176,33 +1176,33 @@ html[data-theme="dark"] .foot-base { border-top-color: rgba(255, 255, 255, .12);
   <section class="how dark" id="how" aria-labelledby="how-title">
     <div class="wrap how-grid">
       <div class="how-intro">
-        <h2 id="how-title">Three steps.<br>All on your machine.</h2>
-        <p class="sec-lead">The Studio is a small local app. Your book and your API key never touch our servers — we only sell you the license.</p>
+        <h2 id="how-title">三步上手，<br>全程本地运行。</h2>
+        <p class="sec-lead">Studio 是轻量级本地工具。你的电子书文件与 API 密钥绝不经过我们的服务器——本商城仅负责授权发放。</p>
         <div class="local-note">
           <svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>
-          <p><strong>Private by architecture.</strong> Translation calls go straight from your computer to the provider you choose. This store only handles the purchase.</p>
+          <p><strong>架构级隐私保护：</strong>翻译请求直接从你的电脑发往你选择的模型服务商，不经任何中转服务器。</p>
         </div>
       </div>
       <ol class="steps">
         <li class="step">
-          <div class="step-head"><span class="step-n" aria-hidden="true">1</span><h3>Start the local Studio</h3></div>
-          <p>Run one command and the Studio opens in your browser at a local address.</p>
+          <div class="step-head"><span class="step-n" aria-hidden="true">1</span><h3>启动本地 Studio 界面</h3></div>
+          <p>在终端执行一行命令，浏览器会自动打开本地可视化操作台。</p>
           <div class="term">
             <div class="term-bar">
               <span class="term-label">terminal</span>
-              <button class="copy-btn" type="button" data-copy="iep-studio serve"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span class="copy-label">Copy</span></button>
+              <button class="copy-btn" type="button" data-copy="iep-studio serve"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span class="copy-label">复制</span></button>
             </div>
             <pre><code><span class="prompt">$</span> iep-studio serve
 <span class="dim">→ http://127.0.0.1:8765</span></code></pre>
           </div>
         </li>
         <li class="step">
-          <div class="step-head"><span class="step-n" aria-hidden="true">2</span><h3>Pick a provider. Paste your key.</h3></div>
-          <p>Choose OpenAI, DeepSeek, Google Gemini, OpenRouter, a local Ollama model, or any OpenAI-compatible endpoint. The key is held in memory for that job and never written to disk.</p>
+          <div class="step-head"><span class="step-n" aria-hidden="true">2</span><h3>选择模型并填入密钥</h3></div>
+          <p>支持 OpenAI、DeepSeek、Google Gemini、OpenRouter、本地 Ollama，或任意 OpenAI 兼容端点。密钥仅驻留当次任务内存，绝不写入硬盘或日志。</p>
           <div class="term">
             <div class="term-bar">
               <span class="term-label">terminal</span>
-              <button class="copy-btn" type="button" data-copy="iep-studio presets"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span class="copy-label">Copy</span></button>
+              <button class="copy-btn" type="button" data-copy="iep-studio presets"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span class="copy-label">复制</span></button>
             </div>
             <pre><code><span class="prompt">$</span> iep-studio presets
 <span class="dim">openai   deepseek   openrouter
@@ -1210,19 +1210,19 @@ gemini   ollama   custom</span></code></pre>
           </div>
         </li>
         <li class="step">
-          <div class="step-head"><span class="step-n" aria-hidden="true">3</span><h3>Drop in an EPUB. Get one back.</h3></div>
-          <p>Choose <code class="inline">bilingual</code> (original + translation) or <code class="inline">target-only</code>. Every finished batch is checkpointed, so an interrupted book resumes without paying twice.</p>
+          <div class="step-head"><span class="step-n" aria-hidden="true">3</span><h3>拖入 EPUB，导出双语成书</h3></div>
+          <p>任选 <code class="inline">bilingual</code>（双语对照）或 <code class="inline">target-only</code>（纯译文）。每完成一批段落即写入本地断点，中断续跑绝不重复花钱。</p>
           <div class="term">
             <div class="term-bar">
               <span class="term-label">terminal</span>
-              <button class="copy-btn" type="button" data-copy="iep-studio translate book.epub --provider deepseek --target-lang zh-CN --mode bilingual --resume"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span class="copy-label">Copy</span></button>
+              <button class="copy-btn" type="button" data-copy="iep-studio translate book.epub --provider deepseek --target-lang zh-CN --mode bilingual --resume"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span class="copy-label">复制</span></button>
             </div>
             <pre><code><span class="prompt">$</span> iep-studio translate book.epub \
   --provider deepseek \
   --target-lang zh-CN \
   --mode bilingual --resume</code></pre>
           </div>
-          <p class="step-extra">Pro adds <code>--workers 8</code>, automatic glossary extraction and <code>iep-studio batch</code> for whole folders.</p>
+          <p class="step-extra">Pro 版解锁 <code>--workers 8</code> 多章节并发、全书术语表自动提取，以及 <code>iep-studio batch</code> 整目录批量翻译。</p>
         </li>
       </ol>
     </div>
@@ -1231,17 +1231,17 @@ gemini   ollama   custom</span></code></pre>
   <section class="inside" id="inside" aria-labelledby="inside-title">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="inside-title">The words change.<br>The <span class="hl">book stays</span>.</h2>
-        <p class="sec-lead">Inline formatting is swapped for numbered placeholders before translation and checked on the way back. A reply that drops or mangles one is rejected and retried — never quietly saved.</p>
+        <h2 id="inside-title">文字变成中文，<br><span class="hl">原书精排</span>分毫不差。</h2>
+        <p class="sec-lead">翻译前自动将行内标签替换为编号占位符，译文返回后逐一核验还原。任何漏标、错标都会自动拒收重试，绝不静默破坏版面。</p>
       </div>
       <div class="inside-grid">
         <div class="proof">
           <div class="proof-bar">
-            <div class="seg" role="group" aria-label="Preview export mode">
-              <button class="seg-btn is-on" type="button" data-mode-btn="bilingual" aria-pressed="true">Bilingual</button>
-              <button class="seg-btn" type="button" data-mode-btn="target" aria-pressed="false">Translation only</button>
+            <div class="seg" role="group" aria-label="切换导出预览模式">
+              <button class="seg-btn is-on" type="button" data-mode-btn="bilingual" aria-pressed="true">双语对照</button>
+              <button class="seg-btn" type="button" data-mode-btn="target" aria-pressed="false">仅看译文</button>
             </div>
-            <span class="proof-meta">EN → 简体中文 · sample excerpt</span>
+            <span class="proof-meta">EN → 简体中文 · 导出样张</span>
           </div>
           <div class="proof-page" id="proofPage" data-mode="bilingual">
             <div class="pp-chap"><span class="chap-en">Chapter III</span><span class="chap-zh" lang="zh-CN">第三章</span></div>
@@ -1252,29 +1252,29 @@ gemini   ollama   custom</span></code></pre>
               <p class="p-tgt" lang="zh-CN">一本书读第二遍时，已是另一本书；变了的是读者。<sup>1</sup></p>
             </div>
             <div class="pp-keep">
-              <div class="pp-keep-row"><span class="eq">E = mc<sup>2</sup></span><span class="keep-tag">MathML · untouched</span></div>
-              <div class="pp-keep-row"><code>def read(book): return book.twice()</code><span class="keep-tag">code · untouched</span></div>
+              <div class="pp-keep-row"><span class="eq">E = mc<sup>2</sup></span><span class="keep-tag">MathML · 原样保留</span></div>
+              <div class="pp-keep-row"><code>def read(book): return book.twice()</code><span class="keep-tag">代码块 · 原样保留</span></div>
             </div>
             <div class="pp-pair">
               <p class="p-src" lang="en">Equations, code and footnotes pass through untouched, exactly where the author put them.</p>
               <p class="p-tgt" lang="zh-CN">公式、代码与脚注原样保留，位置与作者所写完全一致。</p>
             </div>
           </div>
-          <p class="proof-foot">Illustrative excerpt of the exported EPUB markup: bilingual mode writes the translation inside <code>.iep-target</code> with <code>lang</code> / <code>xml:lang</code>; translation-only hides the source prose. Switch the mode above to compare.</p>
+          <p class="proof-foot">导出 EPUB 结构说明：双语模式会将译文写入带 <code>lang</code> / <code>xml:lang</code> 标注的 <code>.iep-target</code> 节点；仅译文模式则隐藏原文。点击上方按钮即可即时切换对比。</p>
         </div>
         <div class="manifest">
-          <h3 class="manifest-title">Stays intact on the way through</h3>
+          <h3 class="manifest-title">全流程无损保留</h3>
           <ul class="manifest-list">
-            <li><span class="mi"><svg class="ic" aria-hidden="true"><use href="#i-math"/></svg></span><div><h4>Math &amp; LaTeX</h4><p>MathML and LaTeX are never sent for translation and come back byte-for-byte.</p></div></li>
-            <li><span class="mi"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg></span><div><h4>Code blocks</h4><p><code>&lt;pre&gt;</code> and <code>&lt;code&gt;</code> stay in their original language, exactly where the author put them.</p></div></li>
-            <li><span class="mi"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg></span><div><h4>Footnotes &amp; links</h4><p>Note references, anchors and cross-links keep working in the translated edition.</p></div></li>
-            <li><span class="mi"><svg class="ic" aria-hidden="true"><use href="#i-image"/></svg></span><div><h4>Images &amp; CSS</h4><p>Covers, figures and stylesheets are carried over untouched.</p></div></li>
-            <li><span class="mi"><svg class="ic" aria-hidden="true"><use href="#i-toc"/></svg></span><div><h4>Table of contents</h4><p>EPUB 3 <code>nav.xhtml</code> and EPUB 2 NCX are translated and stay navigable.</p></div></li>
-            <li><span class="mi"><svg class="ic" aria-hidden="true"><use href="#i-brackets"/></svg></span><div><h4>Inline tokens &amp; glossary</h4><p>Formatting becomes numbered <code>⟦n⟧</code> placeholders and is validated on return. Pro adds automatic glossary extraction.</p></div></li>
+            <li><span class="mi"><svg class="ic" aria-hidden="true"><use href="#i-math"/></svg></span><div><h4>数学公式与 LaTeX</h4><p>MathML 与 LaTeX 绝不送入翻译模型，按字节原样回填。</p></div></li>
+            <li><span class="mi"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg></span><div><h4>代码块与终端命令</h4><p><code>&lt;pre&gt;</code> 与 <code>&lt;code&gt;</code> 保持原始语言与缩进，留在作者编排的原位置。</p></div></li>
+            <li><span class="mi"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg></span><div><h4>脚注与交叉引用</h4><p>注释角标、锚点与书内跳转链接在译本中依然可点可跳。</p></div></li>
+            <li><span class="mi"><svg class="ic" aria-hidden="true"><use href="#i-image"/></svg></span><div><h4>插图、封面与原书 CSS</h4><p>封面、内文图表与原始样式表完整继承，兼容 Kindle / Apple Books / 微信读书等阅读器。</p></div></li>
+            <li><span class="mi"><svg class="ic" aria-hidden="true"><use href="#i-toc"/></svg></span><div><h4>书籍目录（TOC）</h4><p>EPUB 3 <code>nav.xhtml</code> 与 EPUB 2 NCX 同步翻译，章节导航清晰可用。</p></div></li>
+            <li><span class="mi"><svg class="ic" aria-hidden="true"><use href="#i-brackets"/></svg></span><div><h4>行内样式与术语表</h4><p>斜体、加粗、链接转为编号 <code>⟦n⟧</code> 占位符并做双向校验；Pro 版支持全书自动提取术语表统一译名。</p></div></li>
           </ul>
           <div class="langs">
-            <h4>12 target languages</h4>
-            <p>Simplified and Traditional Chinese, Japanese, Korean, English, Spanish, Portuguese, German, French, Italian, Russian and Arabic. Source language is auto-detected, or set it with <code>--source-lang</code>.</p>
+            <h4>支持 12 种目标语言</h4>
+            <p>简体中文、繁体中文、日语、韩语、英语、西班牙语、葡萄牙语、德语、法语、意大利语、俄语、阿拉伯语。源语言自动识别，也可用 <code>--source-lang</code> 手动指定。</p>
           </div>
         </div>
       </div>
@@ -1284,27 +1284,27 @@ gemini   ollama   custom</span></code></pre>
   <section class="cost" id="cost" aria-labelledby="cost-title">
     <div class="wrap cost-grid">
       <div>
-        <h2 id="cost-title">Pay for the tokens, not the middleman.</h2>
-        <p class="sec-lead">Subscription translators charge rent for the same models you can call directly. With your own key you pay the provider's list price — or nothing at all with a local Ollama model.</p>
-        <div class="big">~$0.15<small>per 300-page book with DeepSeek</small></div>
+        <h2 id="cost-title">只付模型 Token 费，不交中间商月租。</h2>
+        <p class="sec-lead">订阅制翻译 App 本质上是在为你本可直接调用的同一批大模型收房租。自带 API 密钥按官方原价计费——用本地 Ollama 模型更是完全免费。</p>
+        <div class="big">~$0.15<small>用 DeepSeek 译完一本 300 页外文书</small></div>
       </div>
       <div>
-        <div class="vs" id="vs" aria-label="Cost comparison over one year">
-          <div class="vs-row"><span class="vs-name">Typical $15/mo subscription app, 1 year</span><b>$180</b><div class="bar sub" aria-hidden="true"><i style="--w:1"></i></div></div>
-          <div class="vs-row"><span class="vs-name">Studio Pro + 12 books via DeepSeek</span><b>~$20.80</b><div class="bar" aria-hidden="true"><i style="--w:.1156"></i></div></div>
-          <div class="vs-row"><span class="vs-name">Studio Pro + Ollama on your machine</span><b>$19</b><div class="bar" aria-hidden="true"><i style="--w:.1056"></i></div></div>
+        <div class="vs" id="vs" aria-label="一年使用成本对比">
+          <div class="vs-row"><span class="vs-name">常见 $15/月 订阅翻译 App（1 年）</span><b>$180</b><div class="bar sub" aria-hidden="true"><i style="--w:1"></i></div></div>
+          <div class="vs-row"><span class="vs-name">Studio Pro 买断 + DeepSeek 译 12 本书</span><b>~$20.80</b><div class="bar" aria-hidden="true"><i style="--w:.1156"></i></div></div>
+          <div class="vs-row"><span class="vs-name">Studio Pro 买断 + 本机 Ollama 离线模型</span><b>$19</b><div class="bar" aria-hidden="true"><i style="--w:.1056"></i></div></div>
         </div>
         <table class="cost-table">
-          <caption class="sr">Estimated API cost per 300-page book at provider list prices</caption>
-          <thead><tr><th scope="col">Provider</th><th scope="col">Model</th><th scope="col" class="c">300-page book</th></tr></thead>
+          <caption class="sr">按各模型服务商公开定价估算的 300 页电子书翻译费用</caption>
+          <thead><tr><th scope="col">服务商</th><th scope="col">推荐模型</th><th scope="col" class="c">300 页成书估算</th></tr></thead>
           <tbody id="costRows">
             <tr><th scope="row">DeepSeek</th><td class="m">deepseek-chat</td><td class="c">~$0.15</td></tr>
             <tr><th scope="row">Google Gemini</th><td class="m">gemini-2.5-flash</td><td class="c">~$0.15–$0.30</td></tr>
             <tr><th scope="row">OpenAI</th><td class="m">gpt-4.1-mini</td><td class="c">~$0.45–$0.80</td></tr>
-            <tr><th scope="row">Ollama (Local)</th><td class="m">qwen2.5:7b</td><td class="c">$0.00</td></tr>
+            <tr><th scope="row">Ollama（本地离线）</th><td class="m">qwen2.5:7b</td><td class="c">$0.00</td></tr>
           </tbody>
         </table>
-        <p class="fine print-note">Estimates at providers' public list prices; your bill depends on the book and model.</p>
+        <p class="fine print-note">按服务商公开挂牌价估算；实际开销取决于全书字数与所选模型。</p>
       </div>
     </div>
   </section>
@@ -1312,59 +1312,59 @@ gemini   ollama   custom</span></code></pre>
   <section class="pricing" id="pricing" aria-labelledby="pricing-title">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="pricing-title">Try it on your own book.<br>Buy it once.</h2>
-        <p class="sec-lead">The trial and Pro run the same app. Pro removes the length limit and adds the tools for long books and whole libraries.</p>
+        <h2 id="pricing-title">先用自己的书试译，<br>满意再一次性买断。</h2>
+        <p class="sec-lead">试用版与 Pro 运行同一套本地程序。Pro 解除章节与字数限制，并解锁长书并发与整库批处理工具。</p>
       </div>
       <div class="plans">
         <div class="plan plan-free" id="planFree">
-          <div class="plan-top"><span class="pname">Free Trial</span><span class="plan-tag">No card needed</span></div>
+          <div class="plan-top"><span class="pname">免费试用版</span><span class="plan-tag">无需绑卡</span></div>
           <div class="price"><span class="price-num">$0</span></div>
-          <p class="sum">Try Immersive EPUB Studio on your own EPUB before paying.</p>
+          <p class="sum">付费前先拿手头的外文 EPUB 实测翻译质量与排版效果。</p>
           <ul class="features">
-            <li>Bilingual and target-only EPUB 2/3 export</li>
-            <li>Preserves images, MathML/LaTeX, code blocks, footnotes, CSS, and TOC</li>
-            <li>Bring your own API key (OpenAI, DeepSeek, OpenRouter, Gemini, Ollama)</li>
-            <li>Up to 2 chapters / 15,000 source characters per book</li>
+            <li>支持双语对照与仅译文两种 EPUB 2/3 导出</li>
+            <li>完整保留图片、MathML/LaTeX 公式、代码块、脚注、CSS 与目录</li>
+            <li>自带密钥（OpenAI、DeepSeek、OpenRouter、Gemini、Ollama）</li>
+            <li>单书支持前 2 章 / 15,000 原文字数试译</li>
           </ul>
-          <a class="btn ghost" href="#how">Start with the free trial <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <p class="plan-foot">Run <code>iep-studio serve</code>, drop in an EPUB, compare the first chapters before paying.</p>
+          <a class="btn ghost" href="#how">开始免费试用 <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <p class="plan-foot">运行 <code>iep-studio serve</code>，拖入 EPUB 试译前两章，满意再买断。</p>
         </div>
         <div class="plan plan-pro" id="planPro">
-          <div class="plan-top"><span class="pname">Pro Lifetime</span><span class="plan-tag lime">One-time · Lifetime</span></div>
-          <div class="price"><span class="price-num">$19</span><span class="price-unit">once · no subscription</span></div>
-          <p class="sum">Pay $19 once, own forever. Offline Ed25519 license with zero subscriptions.</p>
+          <div class="plan-top"><span class="pname">Pro 终身买断版</span><span class="plan-tag lime">一次付费 · 永久使用</span></div>
+          <div class="price"><span class="price-num">$19</span><span class="price-unit">一次性买断 · 零订阅</span></div>
+          <p class="sum">一次支付 $19，永久拥有离线 Ed25519 授权，绝无任何月费或续费。</p>
           <ul class="features">
-            <li>Unlimited full-book chapters and source length</li>
-            <li>Automatic glossary extraction for consistent names &amp; terms</li>
-            <li>Parallel translation up to 8 concurrent chapters (--workers 8)</li>
-            <li>Batch folder translation across entire libraries</li>
-            <li>SQLite checkpoint resume so interrupted books never waste API credits</li>
-            <li>Offline-verifiable Ed25519 license token (iep_pro_...)</li>
+            <li>不限全书章节数与原文字数</li>
+            <li>全书自动提取术语表，人名与专业名词前后一致</li>
+            <li><span>最高 8 章节并发加速翻译（<code>--workers 8</code>）</span></li>
+            <li><span>整目录批量翻译书库（<code>iep-studio batch</code>）</span></li>
+            <li><span>SQLite 本地断点续跑，中断不浪费一分 API 费用</span></li>
+            <li><span>离线可验签 Ed25519 授权令牌（<code>iep_pro_...</code>）</span></li>
           </ul>
           <form class="buy" id="buyForm" novalidate>
-            <label class="field-label" for="email">Email <span>— optional, prefills Creem checkout</span></label>
+            <label class="field-label" for="email">接收授权邮箱 <span>— 选填，将自动预填至 Creem 结账页</span></label>
             <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false">
-            <button class="btn lime block" type="submit" id="buyBtn">Buy Pro Lifetime — $19</button>
+            <button class="btn lime block" type="submit" id="buyBtn">购买 Pro 终身版 — $19</button>
             <div class="msg err" id="buyErr" role="alert"></div>
-            <p class="note">Secure checkout by Creem. Your activation code and offline token are emailed right after payment.</p>
+            <p class="note">由 Creem 托管安全支付（支持支付宝 / 银行卡），付款后激活码与离线令牌将自动发送至邮箱。</p>
           </form>
         </div>
       </div>
 
       <div class="desk" aria-labelledby="desk-title">
         <div>
-          <h3 id="desk-title">Already bought Pro?</h3>
-          <p>Paste the activation code from your email (<code>IEP-XXXX-XXXX-XXXX-XXXX</code>) to fetch your offline <code>iep_pro_…</code> token. Or activate directly in the Studio with <code>iep-studio activate &lt;code&gt;</code>.</p>
+          <h3 id="desk-title">已经购买了 Pro？</h3>
+          <p>粘贴邮件里的激活码（<code>IEP-XXXX-XXXX-XXXX-XXXX</code>）即可随时换取离线 <code>iep_pro_…</code> 令牌；也可以直接在本地运行 <code>iep-studio activate &lt;激活码&gt;</code>。</p>
         </div>
         <form class="exchange" id="licenseForm" autocomplete="off">
-          <label class="sr" for="licenseCode">Activation code</label>
+          <label class="sr" for="licenseCode">激活码</label>
           <div class="exchange-row">
             <input type="text" id="licenseCode" placeholder="IEP-XXXX-XXXX-XXXX-XXXX" spellcheck="false" autocapitalize="characters" autocomplete="off" required>
-            <button class="btn ink" type="submit" id="licenseBtn">Get token</button>
+            <button class="btn ink" type="submit" id="licenseBtn">获取令牌</button>
           </div>
           <div class="msg err" id="licenseErr" role="alert"></div>
           <div class="token-out" id="licenseOut">
-            <div class="token-head"><span id="licenseMeta">Your license token</span><button class="btn sm ghost" type="button" id="licenseCopy"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button></div>
+            <div class="token-head"><span id="licenseMeta">你的离线授权令牌</span><button class="btn sm ghost" type="button" id="licenseCopy"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>复制</button></div>
             <pre id="licenseToken"></pre>
           </div>
         </form>
@@ -1375,37 +1375,37 @@ gemini   ollama   custom</span></code></pre>
   <section class="faq-sec" id="faq" aria-labelledby="faq-title">
     <div class="wrap faq-grid">
       <div class="faq-intro">
-        <h2 id="faq-title">Before you buy</h2>
-        <p class="sec-lead">Short answers on privacy, cost, the trial and how the offline license works.</p>
+        <h2 id="faq-title">购买前常见问题</h2>
+        <p class="sec-lead">关于隐私安全、翻译成本、试用范围与离线授权机制的简明解答。</p>
       </div>
       <div class="faq-list">
         <details open>
-          <summary>Do you see my books or my API key?</summary>
-          <p>No. The Studio runs on your machine and talks directly to the provider you choose. Your API key is kept in memory only for the running job — never written to disk, the checkpoint database or logs. This site only handles the purchase.</p>
+          <summary>你们会看到我的电子书或 API 密钥吗？</summary>
+          <p>不会。Studio 完全运行在你自己的电脑上，直接与你选择的模型服务商通信。API 密钥仅在当前翻译任务期间驻留内存，绝不写入硬盘、断点数据库或日志。本商城网站只负责收款与发放授权。</p>
         </details>
         <details>
-          <summary>What does “BYOK” mean for my costs?</summary>
-          <p>Bring Your Own Key: translations are billed by your AI provider at their normal rates, usually cents per book. With a local Ollama model the cost is zero. Immersive EPUB Studio itself is a one-time $19.</p>
+          <summary>“自带密钥（BYOK）”的实际开销怎么算？</summary>
+          <p>翻译产生的 Token 费用直接由你的 AI 服务商按官方原价计费，用 DeepSeek 译完一本 300 页英文书通常只需约 $0.15（约 1 元人民币）；如果使用本地 Ollama 模型则完全免费。Immersive EPUB Studio 软件本身仅需一次性 $19 买断。</p>
         </details>
         <details>
-          <summary>What does the free trial include?</summary>
-          <p>Everything except length: the first 2 chapters (up to 15,000 source characters) of any book, in bilingual or translation-only mode, so you can judge the quality on your own reading before paying.</p>
+          <summary>免费试用版包含哪些功能？</summary>
+          <p>除长度限制外，开放全部核心排版与导出能力：可免费翻译任意电子书的前 2 章（最多 15,000 字符），支持双语对照或仅译文模式，方便你先用自己的书验证效果再决定购买。</p>
         </details>
         <details>
-          <summary>How does the license work offline?</summary>
-          <p>After payment you receive an activation code and a signed Ed25519 token (<code>iep_pro_…</code>). The Studio verifies the token's signature locally, with no phone-home and no license server to go down.</p>
+          <summary>离线授权具体如何工作？</summary>
+          <p>付款后会收到一枚激活码和一段 Ed25519 签名令牌（<code>iep_pro_…</code>）。本地 Studio 直接在你的电脑上校验签名，不联网上报、不依赖授权服务器，彻底离线可用。</p>
         </details>
         <details>
-          <summary>Which books work?</summary>
-          <p>DRM-free EPUB 2 and EPUB 3 files. Fiction, non-fiction and technical books with code and equations all work; DRM-protected files can't be opened.</p>
+          <summary>支持哪些格式的电子书？</summary>
+          <p>支持无 DRM 加密的 EPUB 2 与 EPUB 3 文件。小说、社科非虚构、带大量公式和代码块的计算机/理工专业书均可无损处理；带 DRM 加密的文件无法直接打开。</p>
         </details>
         <details>
-          <summary>What if a translation is interrupted?</summary>
-          <p>Every finished batch is saved to a local SQLite checkpoint. Run it again with <code>--resume</code> and it continues where it stopped, without paying for the same paragraphs twice.</p>
+          <summary>翻译中途断网或关机怎么办？</summary>
+          <p>每完成一批段落都会立即写入本地 SQLite 断点库。下次加上 <code>--resume</code> 重新运行，就会从上次中断的位置继续，绝不重复扣费。</p>
         </details>
         <details>
-          <summary>What do I need to run it?</summary>
-          <p>A computer with Python 3.12+ and <code>uv</code>, a terminal, and a modern browser for the local Studio. No GPU is needed — unless you want to run a local Ollama model for offline translation.</p>
+          <summary>本地运行需要什么环境？</summary>
+          <p>装有 Python 3.12+ 与 <code>uv</code> 的电脑（macOS / Windows / Linux 均可）及现代浏览器即可。调用云端 API 不需要显卡；仅在使用本地 Ollama 离线大模型时才需要相应硬件。</p>
         </details>
       </div>
     </div>
@@ -1417,20 +1417,20 @@ gemini   ollama   custom</span></code></pre>
     <div class="foot-grid">
       <div>
         <a class="foot-brand" href="#top"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><use href="#i-logo"/></svg>Immersive EPUB Studio</a>
-        <p class="foot-note">Bilingual EPUB translation you run yourself. The store and license server only handle the purchase — books and API keys stay on your machine.</p>
+        <p class="foot-note">运行在你自己电脑上的双语 EPUB 翻译工具。本商城仅处理购买与授权发放，电子书与 API 密钥全程留在本地。</p>
       </div>
-      <nav class="foot-links" aria-label="Footer">
-        <a href="#how">How it works</a>
-        <a href="#inside">Inside the book</a>
-        <a href="#cost">Cost</a>
-        <a href="#pricing">Pricing</a>
-        <a href="#faq">FAQ</a>
-        <a id="healthLink" href="api/healthz">Status</a>
+      <nav class="foot-links" aria-label="页脚导航">
+        <a href="#how">使用步骤</a>
+        <a href="#inside">排版效果</a>
+        <a href="#cost">费用对比</a>
+        <a href="#pricing">价格方案</a>
+        <a href="#faq">常见问题</a>
+        <a id="healthLink" href="api/healthz">服务状态</a>
       </nav>
     </div>
     <div class="foot-base">
-      <span>© Immersive EPUB Studio · One-time purchase, lifetime license</span>
-      <span>EPUB 2 &amp; 3 · BYOK · Ed25519 offline license</span>
+      <span>© Immersive EPUB Studio · 一次性买断，终身离线授权</span>
+      <span>EPUB 2 &amp; 3 · BYOK · Ed25519 离线验签</span>
     </div>
   </div>
 </footer>
@@ -1475,8 +1475,8 @@ gemini   ollama   custom</span></code></pre>
     const next = dark ? "dark" : "light";
     rootEl.dataset.theme = next;
     if (themeToggle) {
-      themeToggle.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
-      themeToggle.setAttribute("title", dark ? "Dark theme active — switch to light" : "Light theme active — switch to dark");
+      themeToggle.setAttribute("aria-label", dark ? "切换到白天模式" : "切换到黑夜模式");
+      themeToggle.setAttribute("title", dark ? "当前为黑夜模式，点击切换白天" : "当前为白天模式，点击切换黑夜");
     }
     if (themeColorMeta) themeColorMeta.setAttribute("content", dark ? "#0c1116" : "#f2f3ee");
     if (persist) {
@@ -1488,7 +1488,7 @@ gemini   ollama   custom</span></code></pre>
     themeToggle.addEventListener("click", () => {
       const next = rootEl.dataset.theme === "dark" ? "light" : "dark";
       applyTheme(next, true);
-      toast(next === "dark" ? "Dark theme on." : "Light theme on.");
+      toast(next === "dark" ? "已切换为黑夜模式" : "已切换为白天模式");
     });
   }
   addEventListener("storage", (ev) => {
@@ -1503,7 +1503,7 @@ gemini   ollama   custom</span></code></pre>
     });
     let data = {};
     try { data = await res.json(); } catch { /* non-JSON error page */ }
-    if (!res.ok) throw new Error(data.error || `Request failed (${res.status}).`);
+    if (!res.ok) throw new Error(data.error || `请求失败（状态码 ${res.status}）`);
     return data;
   }
 
@@ -1540,12 +1540,12 @@ gemini   ollama   custom</span></code></pre>
         await navigator.clipboard.writeText(btn.dataset.copy || "");
         const label = btn.querySelector(".copy-label");
         if (label) {
-          label.textContent = "Copied";
-          setTimeout(() => { label.textContent = "Copy"; }, 1600);
+          label.textContent = "已复制";
+          setTimeout(() => { label.textContent = "复制"; }, 1600);
         }
-        toast("Copied to clipboard.");
+        toast("命令已复制到剪贴板");
       } catch {
-        toast("Select the command and copy it manually.");
+        toast("请手动选中命令复制");
       }
     });
   });
@@ -1563,28 +1563,24 @@ gemini   ollama   custom</span></code></pre>
     }
   }
 
-  // Live plans + cost examples (static copy stays if the API is unreachable)
+  // Sync live prices from /api/plans while preserving Chinese UI copy
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  function fillPlan(card, plan) {
-    if (!card || !plan) return;
-    const sum = card.querySelector(".sum");
-    if (sum && typeof plan.summary === "string") sum.textContent = plan.summary;
-    const ul = card.querySelector("ul.features");
-    if (ul && Array.isArray(plan.features)) ul.innerHTML = plan.features.map((f) => `<li>${esc(f)}</li>`).join("");
+  const syncPlanPrice = (card, plan) => {
+    if (!card || !plan || typeof plan.price_usd !== "number") return;
     const num = card.querySelector(".price-num");
-    if (num && typeof plan.price_usd === "number") num.textContent = `$${plan.price_usd}`;
-  }
+    if (num) num.textContent = `$${plan.price_usd}`;
+  };
   fetch(api("plans"))
     .then((r) => (r.ok ? r.json() : null))
     .then((data) => {
       if (!data) return;
       const byId = Object.fromEntries((data.plans || []).map((p) => [p.id, p]));
-      fillPlan($("planFree"), byId.free_trial);
-      fillPlan($("planPro"), byId.pro_lifetime);
+      syncPlanPrice($("planFree"), byId.free_trial);
+      syncPlanPrice($("planPro"), byId.pro_lifetime);
       const rows = $("costRows");
       if (rows && Array.isArray(data.byok_cost_examples) && data.byok_cost_examples.length) {
         rows.innerHTML = data.byok_cost_examples
-          .map((c) => `<tr><th scope="row">${esc(c.provider)}</th><td class="m">${esc(c.model)}</td><td class="c">${esc(c.book_300p_estimate_usd)}</td></tr>`)
+          .map((c) => `<tr><th scope="row">${esc(String(c.provider).replace("(Local)", "（本地离线）"))}</th><td class="m">${esc(c.model)}</td><td class="c">${esc(c.book_300p_estimate_usd)}</td></tr>`)
           .join("");
       }
     })
@@ -1600,7 +1596,7 @@ gemini   ollama   custom</span></code></pre>
     const email = emailEl.value.trim();
     err.classList.remove("show");
     if (email && !emailEl.checkValidity()) {
-      err.textContent = "That email address doesn't look right.";
+      err.textContent = "邮箱格式看起来不正确，请检查后重试。";
       err.classList.add("show");
       emailEl.focus();
       return;
@@ -1612,7 +1608,7 @@ gemini   ollama   custom</span></code></pre>
     }
     btn.disabled = true;
     const label = btn.textContent;
-    btn.textContent = "Opening secure checkout…";
+    btn.textContent = "正在跳转安全结账页…";
     try {
       const data = await postJson(api("checkout"), body);
       location.href = data.checkout_url;
@@ -1657,11 +1653,11 @@ gemini   ollama   custom</span></code></pre>
       if (!code) return;
       btn.disabled = true;
       const label = btn.textContent;
-      btn.textContent = "Checking…";
+      btn.textContent = "查询中…";
       try {
         const data = await postJson(api("license/exchange"), { code });
         token.textContent = data.token;
-        meta.textContent = `License ${data.license_id}${data.email ? " · " + data.email : ""}`;
+        meta.textContent = `授权编号 ${data.license_id}${data.email ? " · " + data.email : ""}`;
         out.classList.add("show");
       } catch (e) {
         err.textContent = e.message;
@@ -1684,9 +1680,9 @@ gemini   ollama   custom</span></code></pre>
     }
   }
   const copyToken = $("copyToken");
-  if (copyToken) copyToken.addEventListener("click", () => copyText($("tokenText").textContent, "Token copied. Paste it into the Studio's license panel.", "Select the token and copy it manually."));
+  if (copyToken) copyToken.addEventListener("click", () => copyText($("tokenText").textContent, "授权令牌已复制，粘贴到 Studio 授权面板即可激活", "请手动选中令牌复制"));
   const licenseCopy = $("licenseCopy");
-  if (licenseCopy) licenseCopy.addEventListener("click", () => copyText($("licenseToken").textContent, "Token copied. Paste it into the Studio's license panel.", "Select the token and copy it manually."));
+  if (licenseCopy) licenseCopy.addEventListener("click", () => copyText($("licenseToken").textContent, "授权令牌已复制，粘贴到 Studio 授权面板即可激活", "请手动选中令牌复制"));
 })();
 </script>
 </body>
