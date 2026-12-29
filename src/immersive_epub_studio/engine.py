@@ -293,6 +293,7 @@ async def translate_epub(
     license_token: str | None = None,
     license_public_key: str | None = None,
     transport: httpx.AsyncBaseTransport | None = None,
+    on_usage: Callable[[int, int], None] | None = None,
     on_progress: Callable[[dict[str, object]], None] | None = None,
 ) -> TranslationReport:
     """Translate an EPUB 2/3 file with checkpointing, token validation, and tier gating."""
@@ -344,7 +345,7 @@ async def translate_epub(
         last_error: str | None = None
         last_batch = job.max_batch()
 
-        async with OpenAICompatClient(provider_config, transport=transport) as client:
+        async with OpenAICompatClient(provider_config, transport=transport, on_usage=on_usage) as client:
             if glossary_pass and not glossary:
                 sample = build_glossary_sample(job, labels)
                 if sample.get("excerpts"):
@@ -552,8 +553,14 @@ async def translate_epub(
 
         counts = job.counts()
         chapters_done, chapters_total = _chapter_counts(job, src)
+        # Even short trial books leave the NCX, OPF and navigation out of scope.
+        trial_complete = not license_status.active and not failed_ids and all(
+            row["id"] not in selection.selected_ids
+            for row in job.con.execute("SELECT id FROM units WHERE status != 'completed'")
+        )
         can_export = (not paused) and (
-            (counts["pending"] == 0 and counts["failed"] == 0)
+            trial_complete
+            or (counts["pending"] == 0 and counts["failed"] == 0)
             or allow_partial
             or selection.free_tier_capped
         )
@@ -563,7 +570,7 @@ async def translate_epub(
                 job,
                 resolved_output,
                 mode=effective_mode,
-                allow_partial=allow_partial or selection.free_tier_capped,
+                allow_partial=allow_partial or selection.free_tier_capped or trial_complete,
                 trial=selection.free_tier_capped,
                 provider_label=provider_config.label,
             )

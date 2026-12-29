@@ -30,6 +30,16 @@ uv run iep-studio translate book.epub --resume --provider deepseek --api-key "$D
 uv run iep-studio serve --host 127.0.0.1 --port 8765
 ```
 
+## Web Studio
+
+Run `uv run iep-studio serve` and open `http://127.0.0.1:8765`. Add a book, choose a provider, then select **Translate book**. Pro queues multiple books in order and supports ZIP downloads. Use **Glossary** to import a JSON mapping or a list of `{source, target, note}` entries. **Apply to queue** sends only the source and translation for new jobs. Pro extraction sends excerpts to your provider for review.
+
+**Preview** follows chapter progress. Pause to edit a translated paragraph or request a new translation. Keep numbered markers intact. Saving a completed book rebuilds the EPUB. Resume uses the original language, output mode and glossary, with the provider selected in the current session.
+
+Studio keeps books, checkpoints, outputs and glossary data under `~/.local/share/immersive-epub-studio/web` by default. Set `IEP_STUDIO_DATA_DIR` to choose another directory. Removing a book deletes its Studio copies. After a restart, re-enter credentials and any custom endpoint before resuming.
+
+Token forecasts approximate prose, prompts, context and glossary overhead for eligible units. Costs use standard uncached preset rates (peak for DeepSeek). Provider-reported tokens appear when available. Discounts, retries, reasoning and separate extraction or retranslation calls can change the bill.
+
 ## Local FastAPI Backend Endpoints (`iep-studio serve`)
 
 Static assets from `src/immersive_epub_studio/web_ui/` are served automatically when present; otherwise `GET /` returns `{ "ok": true, "service": "immersive-epub-studio-local" }`.

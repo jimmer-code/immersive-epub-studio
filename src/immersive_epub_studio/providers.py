@@ -5,7 +5,9 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+from collections.abc import Callable
 from dataclasses import dataclass
+from urllib.parse import urlsplit
 
 import httpx
 
@@ -151,8 +153,10 @@ class OpenAICompatClient:
         config: ProviderConfig,
         *,
         transport: httpx.AsyncBaseTransport | None = None,
+        on_usage: Callable[[int, int], None] | None = None,
     ) -> None:
         self.config = config
+        self.on_usage = on_usage
         self._transport = transport
         self._client: httpx.AsyncClient | None = None
 
@@ -168,6 +172,7 @@ class OpenAICompatClient:
             timeout=self.config.timeout,
             headers=headers,
             transport=self._transport,
+            trust_env=urlsplit(self.config.base_url).hostname not in {"localhost", "127.0.0.1", "::1"},
         )
         return self
 
@@ -192,18 +197,18 @@ class OpenAICompatClient:
         try:
             response = await self._client.post(url, json=payload)
         except httpx.HTTPError as exc:
-            raise ProviderError(f"Request to {self.config.base_url} failed: {exc}") from exc
+            raise ProviderError("Provider connection failed. Check the endpoint and network.") from exc
 
         if response.status_code == 400 and "response_format" in response.text.lower():
             payload.pop("response_format", None)
             try:
                 response = await self._client.post(url, json=payload)
             except httpx.HTTPError as exc:
-                raise ProviderError(f"Retry without response_format failed: {exc}") from exc
+                raise ProviderError("Provider retry failed.") from exc
 
         if response.status_code >= 400:
-            snippet = response.text.strip()[:240]
-            raise ProviderError(f"Provider returned HTTP {response.status_code}: {snippet}")
+            # Error bodies can echo credentials or excerpts into the checkpoint.
+            raise ProviderError(f"Provider returned HTTP {response.status_code}.")
 
         try:
             data = response.json()
@@ -211,8 +216,16 @@ class OpenAICompatClient:
         except (ValueError, KeyError, IndexError, TypeError) as exc:
             raise ProviderFormatError(f"Unexpected OpenAI-compatible response shape: {exc}") from exc
 
+        usage = data.get("usage")
+        if self.on_usage and isinstance(usage, dict):
+            prompt = usage.get("prompt_tokens")
+            completion = usage.get("completion_tokens")
+            if isinstance(prompt, int) and isinstance(completion, int):
+                self.on_usage(prompt, completion)
         if not isinstance(content, str):
             raise ProviderFormatError("Provider message content was not a string.")
+        if self.config.api_key and self.config.api_key in content and len(self.config.api_key) >= 8:
+            raise ProviderError("The provider returned credentials in its response.")
         return _extract_json_object(content)
 
     async def translate_batch(
